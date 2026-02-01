@@ -29,21 +29,29 @@ export function generateTicket(
     const cols = sample([...Array(9).keys()], 5)
 
     for (const col of cols) {
-      const available = COL_RANGES[col].filter(
-        n => !used[col].has(n)
-      )
-      if (!available.length) continue
+      const usedSet = used[col]
+      const range = COL_RANGES[col]
 
-      const num =
-        available[Math.floor(Math.random() * available.length)]
+      if (!usedSet || !range) continue
 
-      used[col].add(num)
-      ticket[row][col] = num
+      const available = range.filter(n => !usedSet.has(n))
+      if (available.length === 0) continue
+
+      const num = available[Math.floor(Math.random() * available.length)]
+      if (num === undefined) continue
+
+      usedSet.add(num)
+      const ticketRow = ticket[row]
+      if (!ticketRow) continue
+
+      ticketRow[col] = num
+
     }
   }
 
   return ticket
 }
+
 
 export function generateSide(
   ticketsPerSide: number

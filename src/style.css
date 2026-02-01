@@ -1,0 +1,45 @@
+.controls {
+  margin-bottom: 16px;
+  display: flex;
+  gap: 12px;
+}
+
+.page {
+  width: 210mm;
+  height: 297mm;
+  display: flex;
+  justify-content: space-between;
+  padding: 10mm;
+  page-break-after: always;
+}
+
+.side {
+  width: 48%;
+}
+
+.ticket-column {
+  display: flex;
+  flex-direction: column;   /* 👈 vertical stacking */
+  align-items: flex-start;  /* 👈 lock X alignment */
+}
+
+.ticket {
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  width: 100%;
+}
+
+
+.cell {
+  border: 1px solid #000;
+  height: 20px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
